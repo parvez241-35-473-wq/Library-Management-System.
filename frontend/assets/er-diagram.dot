@@ -1,0 +1,46 @@
+digraph ER {
+  graph [rankdir=LR, splines=curved, bgcolor="white", fontname="Helvetica", nodesep=1.0, ranksep=1.4, concentrate=false];
+  node [shape=none, fontname="Helvetica"];
+  edge [fontname="Helvetica", fontsize=12, fontcolor="#1c2541", color="#1c2541", penwidth=1.4, arrowsize=0.9];
+
+  users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1c2541" BGCOLOR="white">
+      <TR><TD BGCOLOR="#1c2541" ALIGN="CENTER"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK  id  (INTEGER)</TD></TR>
+      <TR><TD ALIGN="LEFT">name  (TEXT)</TD></TR>
+      <TR><TD ALIGN="LEFT">email  (TEXT, UNIQUE)</TD></TR>
+      <TR><TD ALIGN="LEFT">password  (TEXT, hashed)</TD></TR>
+      <TR><TD ALIGN="LEFT">role  (admin / member)</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at  (DATETIME)</TD></TR>
+    </TABLE>>];
+
+  books [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1c2541" BGCOLOR="white">
+      <TR><TD BGCOLOR="#a9762f" ALIGN="CENTER"><FONT COLOR="white"><B>books</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK  id  (INTEGER)</TD></TR>
+      <TR><TD ALIGN="LEFT">title  (TEXT)</TD></TR>
+      <TR><TD ALIGN="LEFT">author  (TEXT)</TD></TR>
+      <TR><TD ALIGN="LEFT">isbn  (TEXT, UNIQUE)</TD></TR>
+      <TR><TD ALIGN="LEFT">genre  (TEXT)</TD></TR>
+      <TR><TD ALIGN="LEFT">total_copies  (INTEGER)</TD></TR>
+      <TR><TD ALIGN="LEFT">available_copies  (INTEGER)</TD></TR>
+      <TR><TD ALIGN="LEFT">cover_image  (TEXT)</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at  (DATETIME)</TD></TR>
+    </TABLE>>];
+
+  borrow_records [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1c2541" BGCOLOR="white">
+      <TR><TD BGCOLOR="#33513f" ALIGN="CENTER"><FONT COLOR="white"><B>borrow_records</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK  id  (INTEGER)</TD></TR>
+      <TR><TD ALIGN="LEFT">FK  book_id  &#8594; books.id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK  user_id  &#8594; users.id</TD></TR>
+      <TR><TD ALIGN="LEFT">borrow_date  (DATETIME)</TD></TR>
+      <TR><TD ALIGN="LEFT">return_date  (DATETIME, nullable)</TD></TR>
+      <TR><TD ALIGN="LEFT">status  (borrowed / returned)</TD></TR>
+    </TABLE>>];
+
+  { rank=same; users; books; }
+
+  users -> borrow_records [xlabel="1 : N", dir=back, arrowtail=crow, arrowhead=tee, minlen=2];
+  books -> borrow_records [xlabel="1 : N", dir=back, arrowtail=crow, arrowhead=tee, minlen=2];
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Athenaeum — Library Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="mark">Athenaeum</span>
+      <span class="tag">Library</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Catalog</a>
+    </nav>
+    <div id="nav-user-area"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Find your next book.</h1>
+    <p>Browse the full catalog, check what's available right now, and borrow a copy in a click — no front desk required.</p>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search by title or author…" />
+      <select id="genre-select">
+        <option value="">All genres</option>
+      </select>
+      <button class="btn btn-primary" id="search-btn" type="button">Search</button>
+    </div>
+  </div>
+</section>
+
+<section class="catalog-section">
+  <div class="container">
+    <h2>Catalog</h2>
+    <p class="result-count" id="result-count">Loading books…</p>
+    <div class="book-grid" id="book-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">SE-322 Web Application Lab · Library Management System demo</div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
